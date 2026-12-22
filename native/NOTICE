@@ -1,0 +1,13 @@
+This directory contains a Phase 4 extraction of BatteryHub / Wireless Device
+Battery Monitor sources from Original/Wireless-Device-Battery-Monitor-main/.
+
+Original project: GPL-3.0-or-later
+https://github.com/krisgfx9/Wireless-Device-Battery-Monitor
+
+Copied or adapted files include hid, devices, battery_state, reading_freshness,
+the full original driver chain (vendor HID, BLE advertisements, Fast Pair,
+RFCOMM earbuds, autodetect, generic Bluetooth/HID, XInput), and the native
+taskbar widget (widget.cpp, brands, strip_place, icon_image, MyDockFinder
+helpers).
+
+The poller keeps the original driver claim order from src/devices.cpp.

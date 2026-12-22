@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wireless-monitor.local/device-schema.json",
+  "title": "DeviceSnapshot",
+  "description": "One poll snapshot of wireless devices. Field names mirror BatteryHub DeviceStatus, with presentation fields used by the dashboard.",
+  "type": "object",
+  "required": ["generatedAt", "source", "devices"],
+  "properties": {
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "enum": ["mock", "poller"] },
+    "pollIntervalSeconds": { "type": "integer", "minimum": 15 },
+    "devices": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/DeviceStatus" }
+    }
+  },
+  "$defs": {
+    "DeviceKind": {
+      "type": "string",
+      "enum": ["other", "mouse", "headset", "keyboard", "gamepad", "phone", "microphone", "speaker", "touchpad"]
+    },
+    "BatteryBand": {
+      "type": "string",
+      "enum": ["unreported", "normal", "low", "critical"]
+    },
+    "BatteryOutcome": {
+      "type": "string",
+      "enum": [
+        "unspecified",
+        "reported",
+        "cached",
+        "sleepReported",
+        "noResponse",
+        "unavailable",
+        "queryFailed",
+        "invalidResponse",
+        "notYetRead",
+        "disconnected"
+      ]
+    },
+    "ReadingState": {
+      "type": "string",
+      "enum": ["current", "last_known", "unknown", "disconnected"]
+    },
+    "ConnectionTransport": {
+      "type": "string",
+      "enum": ["2.4ghz", "bluetooth", "ble", "usb", "unknown"]
+    },
+    "BatteryComponent": {
+      "type": "object",
+      "required": ["name", "percent", "charging", "full"],
+      "properties": {
+        "name": { "type": "string" },
+        "percent": { "type": "integer", "minimum": -1, "maximum": 100 },
+        "charging": { "type": "boolean" },
+        "full": { "type": "boolean" }
+      }
+    },
+    "DeviceStatus": {
+      "type": "object",
+      "required": [
+        "key",
+        "name",
+        "via",
+        "kind",
+        "percent",
+        "charging",
+        "full",
+        "asleep",
+        "connected",
+        "chargeKnown",
+        "outcome",
+        "readingState"
+      ],
+      "properties": {
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "via": { "type": "string" },
+        "transport": { "$ref": "#/$defs/ConnectionTransport" },
+        "kind": { "$ref": "#/$defs/DeviceKind" },
+        "percent": { "type": "integer", "minimum": -1, "maximum": 100 },
+        "detail": { "type": "string" },
+        "levelText": { "type": "string" },
+        "note": { "type": "string" },
+        "charging": { "type": "boolean" },
+        "full": { "type": "boolean" },
+        "asleep": { "type": "boolean" },
+        "connected": { "type": "boolean" },
+        "millivolts": { "type": "integer", "minimum": 0 },
+        "percentFromVoltage": { "type": "boolean" },
+        "vid": { "type": "integer", "minimum": 0 },
+        "pid": { "type": "integer", "minimum": 0 },
+        "unsupported": { "type": "boolean" },
+        "batteries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/BatteryComponent" }
+        },
+        "hasCapacity": { "type": "boolean" },
+        "designCapacityMwh": { "type": "integer", "minimum": 0 },
+        "fullChargeCapacityMwh": { "type": "integer", "minimum": 0 },
+        "batteryBand": { "$ref": "#/$defs/BatteryBand" },
+        "chargeKnown": { "type": "boolean" },
+        "outcome": { "$ref": "#/$defs/BatteryOutcome" },
+        "readingState": { "$ref": "#/$defs/ReadingState" },
+        "lastSeenAt": { "type": ["string", "null"], "format": "date-time" },
+        "etaMinutes": { "type": ["integer", "null"] },
+        "etaKind": { "type": ["string", "null"], "enum": ["to_empty", "to_full", null] },
+        "drainPercentPerHour": { "type": ["number", "null"] },
+        "brand": { "type": "string" }
+      }
+    }
+  }
+}

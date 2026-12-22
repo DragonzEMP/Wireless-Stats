@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+ui/node_modules/
+
+# Build outputs
+dist/
+ui/dist/
+src-tauri/target/
+native/build/
+native/bin/
+
+# Compiled binaries and debug symbols
+*.exe
+*.msi
+*.pdb
+*.obj
+*.iobj
+*.ipdb
+*.ilk
+
+# Environment and secrets
+.env
+.env.*
+
+# OS junk
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor / local
+*.local
+.idea/
+.vscode/*
+!.vscode/extensions.json

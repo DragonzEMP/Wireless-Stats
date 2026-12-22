@@ -1,0 +1,20 @@
+{
+  "name": "wireless-monitor",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Redesigned wireless device battery dashboard",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "dev": "npm run dev --prefix ui",
+    "build": "npm run build --prefix ui",
+    "build:native": "native\\build.bat",
+    "build:release": "npm run build:native && npm run build",
+    "preview": "npm run preview --prefix ui",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

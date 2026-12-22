@@ -1,0 +1,97 @@
+export const DEVICE_KINDS = [
+  "other",
+  "mouse",
+  "headset",
+  "keyboard",
+  "gamepad",
+  "phone",
+  "microphone",
+  "speaker",
+  "touchpad",
+] as const;
+
+export type DeviceKind = (typeof DEVICE_KINDS)[number];
+
+export const BATTERY_BANDS = ["unreported", "normal", "low", "critical"] as const;
+export type BatteryBand = (typeof BATTERY_BANDS)[number];
+
+export const BATTERY_OUTCOMES = [
+  "unspecified",
+  "reported",
+  "cached",
+  "sleepReported",
+  "noResponse",
+  "unavailable",
+  "queryFailed",
+  "invalidResponse",
+  "notYetRead",
+  "disconnected",
+] as const;
+export type BatteryOutcome = (typeof BATTERY_OUTCOMES)[number];
+
+export const READING_STATES = [
+  "current",
+  "last_known",
+  "unknown",
+  "disconnected",
+] as const;
+export type ReadingState = (typeof READING_STATES)[number];
+
+export const CONNECTION_TRANSPORTS = [
+  "2.4ghz",
+  "bluetooth",
+  "ble",
+  "usb",
+  "unknown",
+] as const;
+export type ConnectionTransport = (typeof CONNECTION_TRANSPORTS)[number];
+
+export type EtaKind = "to_empty" | "to_full";
+
+export interface BatteryComponent {
+  name: string;
+  percent: number;
+  charging: boolean;
+  full: boolean;
+}
+
+export interface DeviceStatus {
+  key: string;
+  name: string;
+  via: string;
+  transport: ConnectionTransport;
+  kind: DeviceKind;
+  percent: number;
+  detail?: string;
+  levelText?: string;
+  note?: string;
+  charging: boolean;
+  full: boolean;
+  asleep: boolean;
+  connected: boolean;
+  millivolts?: number;
+  percentFromVoltage?: boolean;
+  vid?: number;
+  pid?: number;
+  unsupported?: boolean;
+  batteries?: BatteryComponent[];
+  hasCapacity?: boolean;
+  designCapacityMwh?: number;
+  fullChargeCapacityMwh?: number;
+  batteryBand: BatteryBand;
+  chargeKnown: boolean;
+  outcome: BatteryOutcome;
+  readingState: ReadingState;
+  lastSeenAt: string | null;
+  etaMinutes: number | null;
+  etaKind: EtaKind | null;
+  drainPercentPerHour: number | null;
+  brand: string;
+}
+
+export interface DeviceSnapshot {
+  generatedAt: string;
+  source: "mock" | "poller";
+  pollIntervalSeconds: number;
+  devices: DeviceStatus[];
+}

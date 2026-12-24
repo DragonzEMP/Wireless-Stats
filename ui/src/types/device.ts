@@ -133,6 +133,7 @@ export interface AppSettings {
   useDemoPoller: boolean;
   showTaskbarStrip: boolean;
   theme: ThemeId;
+  meterStyle: MeterStyle;
 }
 
 export const ACCENTS = ["ice", "mint", "amber", "violet"] as const;
@@ -165,3 +166,27 @@ export const THEMES = [
   },
 ] as const;
 export type ThemeId = (typeof THEMES)[number]["id"];
+
+export const METER_STYLES = [
+  {
+    id: "ring",
+    label: "Ring",
+    hint: "Circular animated gauge",
+  },
+  {
+    id: "segmented",
+    label: "Segmented Bar",
+    hint: "Hardware-style block segments",
+  },
+  {
+    id: "capsule",
+    label: "Vertical Capsule",
+    hint: "Side fill pill with bold percent",
+  },
+  {
+    id: "minimal",
+    label: "Minimal Strip",
+    hint: "Compact bar, number, and sparkline",
+  },
+] as const;
+export type MeterStyle = (typeof METER_STYLES)[number]["id"];

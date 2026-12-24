@@ -53,6 +53,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   useDemoPoller: false,
   showTaskbarStrip: true,
   theme: "obsidian",
+  meterStyle: "ring",
 };
 
 function loadJson<T>(key: string, fallback: T): T {

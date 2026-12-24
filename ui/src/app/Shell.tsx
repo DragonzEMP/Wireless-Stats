@@ -20,6 +20,7 @@ export function Shell() {
   useEffect(() => {
     const theme = settings.theme || "obsidian";
     document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.meter = settings.meterStyle || "ring";
     document.documentElement.style.colorScheme = theme === "light" ? "light" : "dark";
     const accent = ACCENT_HEX[settings.accent];
     document.documentElement.style.setProperty("--accent", accent);
@@ -30,7 +31,7 @@ export function Shell() {
       void win.setTheme(theme === "light" ? "light" : "dark");
       void win.setBackgroundColor(THEME_WINDOW_BG[theme] ?? THEME_WINDOW_BG.obsidian);
     });
-  }, [settings.accent, settings.theme]);
+  }, [settings.accent, settings.theme, settings.meterStyle]);
 
   return (
     <div className="app-shell">

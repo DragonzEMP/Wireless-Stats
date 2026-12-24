@@ -11,7 +11,7 @@ import {
 } from "../lib/format";
 import { resolvedKind, useAppStore } from "../store/app-store";
 import type { DeviceKind, HistoryRange } from "../types/device";
-import { BatteryRing } from "./BatteryRing";
+import { BatteryMeter } from "./BatteryMeter";
 import { ChargeBolt } from "./ChargeBolt";
 import { DeviceIcon } from "./DeviceIcon";
 import { DrainChart } from "./DrainChart";
@@ -87,7 +87,7 @@ function DetailBody({
   settingsWarn: number;
   settingsAlert: number;
 }) {
-  const { devices, historyFor } = useAppStore();
+  const { devices, historyFor, settings } = useAppStore();
   const device = devices.find((d) => d.key === deviceKey);
   if (!device) return null;
   const prefs = prefsFor(device.key);
@@ -118,14 +118,15 @@ function DetailBody({
       </div>
 
       <div className={`card mb-5 ${device.charging ? "glow-charge" : ""} ${low ? "glow-low" : ""}`}>
-        <div className="relative z-10 flex items-center gap-5">
-          <BatteryRing
+        <div className={`relative z-10 flex items-center gap-5 ${settings.meterStyle === "capsule" ? "meter-detail-capsule" : ""}`}>
+          <BatteryMeter
+            style={settings.meterStyle || "ring"}
             percent={device.percent}
-            size={128}
-            stroke={9}
             charging={device.charging}
             low={low}
             dim={!device.connected}
+            size="detail"
+            spark={points}
           />
           <div className="space-y-2">
             {device.connected && device.charging ? <ChargeBolt full={device.full} /> : null}
@@ -148,7 +149,12 @@ function DetailBody({
         <div className="mb-5 grid grid-cols-3 gap-3">
           {device.batteries.map((part) => (
             <div key={part.name} className="card flex flex-col items-center py-4">
-              <BatteryRing percent={part.percent} size={72} stroke={6} charging={part.charging} />
+              <BatteryMeter
+                style={settings.meterStyle || "ring"}
+                percent={part.percent}
+                charging={part.charging}
+                size="card"
+              />
               <div className="mt-2 text-xs text-zinc-400">{part.name}</div>
             </div>
           ))}

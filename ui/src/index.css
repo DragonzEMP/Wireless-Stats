@@ -387,6 +387,233 @@ html[data-theme="midnight"] .sidebar {
   border: 1px solid var(--line);
 }
 
+.meter-preview {
+  display: block;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--icon-well);
+  position: relative;
+  overflow: hidden;
+}
+
+.meter-preview-ring::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px 12px;
+  width: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  border-right-color: var(--ring-track);
+}
+
+.meter-preview-segmented::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 16px;
+  height: 10px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 8px,
+    transparent 8px 11px
+  );
+}
+
+.meter-preview-capsule::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 7px;
+  width: 12px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent 28%, var(--accent) 28%);
+  border: 1px solid var(--line);
+}
+
+.meter-preview-minimal::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 20px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) 0 68%, var(--ring-track) 68%);
+}
+
+.meter-card.meter-style-minimal {
+  padding: 12px 14px;
+  border-radius: 16px;
+}
+
+.meter-segmented,
+.meter-capsule-wrap,
+.meter-minimal {
+  width: 100%;
+}
+
+.meter-segmented-card {
+  display: block;
+  width: 100%;
+}
+
+.meter-segmented {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.meter-segmented-track {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(8px, 1fr));
+  gap: 5px;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.meter-seg {
+  display: block;
+  height: 18px;
+  min-width: 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+
+.meter-segmented.is-detail .meter-seg {
+  height: 26px;
+}
+
+.meter-segmented-value {
+  min-width: 64px;
+  text-align: right;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.meter-segmented-value span,
+.meter-capsule-value span,
+.meter-minimal-value span {
+  margin-left: 2px;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.meter-segmented.is-detail .meter-segmented-value {
+  font-size: 40px;
+}
+
+.meter-capsule-card {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.meter-capsule-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+}
+
+.meter-capsule {
+  position: relative;
+  width: 22px;
+  height: 108px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--ring-track);
+}
+
+.meter-capsule-wrap.is-detail .meter-capsule {
+  width: 28px;
+  height: 148px;
+}
+
+.meter-capsule-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 999px;
+}
+
+.meter-capsule-value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.meter-capsule-wrap.is-detail .meter-capsule-value {
+  font-size: 42px;
+}
+
+.meter-minimal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 88px;
+  gap: 10px;
+  align-items: center;
+}
+
+.meter-minimal.is-detail {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+}
+
+.meter-minimal.is-detail .meter-minimal-spark {
+  display: none;
+}
+
+.meter-minimal-value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  min-width: 58px;
+}
+
+.meter-minimal.is-detail .meter-minimal-value {
+  font-size: 44px;
+}
+
+.meter-minimal-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ring-track);
+  overflow: hidden;
+}
+
+.meter-minimal.is-detail .meter-minimal-bar {
+  height: 12px;
+}
+
+.meter-minimal-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.meter-minimal-spark {
+  min-width: 0;
+}
+
+.meter-segmented.is-dim,
+.meter-capsule-wrap.is-dim,
+.meter-minimal.is-dim {
+  opacity: 0.7;
+}
+
+.meter-detail-capsule {
+  align-items: stretch;
+}
+
 .text-mute { color: var(--mute); }
 .text-faint { color: var(--faint); }
 .text-soft { color: var(--soft); }

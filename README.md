@@ -6,12 +6,12 @@ This project is a redesigned frontend and packaging around the device-protocol w
 
 ## Features
 
-- Dashboard with per-device cards, battery rings, and charging / low / disconnected states
+- Dashboard with per-device cards, four meter styles (Ring, Segmented Bar, Vertical Capsule, Minimal Strip), and charging / low / disconnected states
 - Device detail, nicknames, hide/reorder, and icon overrides
 - History charts for 24 hours, 7 days, and 30 days, plus charging sessions
 - Drain rate and time-to-empty / time-to-full estimates when enough history exists
 - Native Windows tray icon, toasts, launch at startup, and a layered taskbar widget
-- Four dashboard themes (Obsidian, Midnight Glass, Nord Frost, Clean Light), saved in Local AppData
+- Four dashboard themes (Obsidian, Midnight Glass, Nord Frost, Clean Light) and four meter styles, saved in Local AppData
 - Local persistence in `%LOCALAPPDATA%\WirelessMonitor`
 - Demo poller for UI preview without talking to hardware
 

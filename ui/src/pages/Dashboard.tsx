@@ -11,6 +11,7 @@ const FILTERS = [
 
 export function Dashboard() {
   const { devices, visibleDevices, filter, setFilter, settings, prefsFor, refreshNow } = useAppStore();
+  const meter = settings.meterStyle || "ring";
   const connected = devices.filter((d) => d.connected).length;
   const charging = devices.filter((d) => d.connected && d.charging).length;
   const low = devices.filter((d) => {
@@ -48,7 +49,14 @@ export function Dashboard() {
         ))}
       </div>
 
-      <motion.div layout className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <motion.div
+        layout
+        className={
+          meter === "minimal"
+            ? "grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4"
+            : "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+        }
+      >
         {visibleDevices.map((device) => (
           <DeviceCard key={device.key} device={device} />
         ))}

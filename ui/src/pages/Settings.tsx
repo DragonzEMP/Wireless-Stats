@@ -1,4 +1,4 @@
-import { ACCENTS, THEMES, type AccentId, type ThemeId } from "../types/device";
+import { ACCENTS, METER_STYLES, THEMES, type AccentId, type MeterStyle, type ThemeId } from "../types/device";
 import { ACCENT_HEX, useAppStore } from "../store/app-store";
 
 const INTERVALS = [30, 60, 120, 300, 600];
@@ -112,6 +112,23 @@ export function SettingsPage() {
                 <span className="theme-swatch" style={{ background: theme.swatch }} />
                 <span className="text-sm font-medium">{theme.label}</span>
                 <span className="text-xs text-zinc-500">{theme.hint}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div className="mb-2 text-xs text-zinc-400">Meter style</div>
+          <div className="theme-grid">
+            {METER_STYLES.map((style) => (
+              <button
+                key={style.id}
+                type="button"
+                className={`theme-card ${settings.meterStyle === style.id ? "active" : ""}`}
+                onClick={() => updateSettings({ meterStyle: style.id as MeterStyle })}
+              >
+                <span className={`meter-preview meter-preview-${style.id}`} aria-hidden />
+                <span className="text-sm font-medium">{style.label}</span>
+                <span className="text-xs text-zinc-500">{style.hint}</span>
               </button>
             ))}
           </div>

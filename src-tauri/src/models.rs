@@ -152,6 +152,8 @@ pub struct AppSettings {
     pub show_taskbar_strip: bool,
     #[serde(default = "default_theme")]
     pub theme: String,
+    #[serde(default = "default_meter")]
+    pub meter_style: String,
 }
 
 impl Default for AppSettings {
@@ -166,6 +168,7 @@ impl Default for AppSettings {
             use_demo_poller: false,
             show_taskbar_strip: true,
             theme: default_theme(),
+            meter_style: default_meter(),
         }
     }
 }
@@ -205,6 +208,9 @@ fn default_accent() -> String {
 }
 fn default_theme() -> String {
     "obsidian".into()
+}
+fn default_meter() -> String {
+    "ring".into()
 }
 fn default_icon() -> String {
     "default".into()

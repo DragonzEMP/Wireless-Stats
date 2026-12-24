@@ -19,6 +19,7 @@ import {
 import type {
   AccentId,
   AppSettings,
+  ThemeId,
   ChargingSession,
   DeviceKind,
   DevicePrefs,
@@ -51,6 +52,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   accent: "ice",
   useDemoPoller: false,
   showTaskbarStrip: true,
+  theme: "obsidian",
 };
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -152,6 +154,9 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       const stopSettings = await listenEvent<AppSettings>("settings", (next) => {
         setSettings({ ...DEFAULT_SETTINGS, ...next });
       });
+      const stopOpen = await listenEvent("open-dashboard", () => {
+        setPage("dashboard");
+      });
       const stopPrefs = await listenEvent<Record<string, DevicePrefs>>("prefs", (next) => {
         setPrefs(next ?? {});
       });
@@ -160,6 +165,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         previous?.();
         stopSettings();
         stopPrefs();
+        stopOpen();
       };
     })().catch(() => {
       if (!PREVIEW) return;
@@ -293,4 +299,11 @@ export const ACCENT_HEX: Record<AccentId, string> = {
   mint: "#5eead4",
   amber: "#fbbf24",
   violet: "#c4b5fd",
+};
+
+export const THEME_WINDOW_BG: Record<ThemeId, string> = {
+  obsidian: "#07080a",
+  midnight: "#07111f",
+  nord: "#2e3440",
+  light: "#f4f6f8",
 };

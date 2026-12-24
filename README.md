@@ -11,6 +11,7 @@ This project is a redesigned frontend and packaging around the device-protocol w
 - History charts for 24 hours, 7 days, and 30 days, plus charging sessions
 - Drain rate and time-to-empty / time-to-full estimates when enough history exists
 - Native Windows tray icon, toasts, launch at startup, and a layered taskbar widget
+- Four dashboard themes (Obsidian, Midnight Glass, Nord Frost, Clean Light), saved in Local AppData
 - Local persistence in `%LOCALAPPDATA%\WirelessMonitor`
 - Demo poller for UI preview without talking to hardware
 

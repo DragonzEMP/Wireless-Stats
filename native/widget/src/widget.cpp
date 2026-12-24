@@ -1787,7 +1787,7 @@ void PositionMirror(Mirror& m) {
 
 // The summary text is the strip's window name, so screen readers still read the levels.
 void SetSummary(HWND w) {
-    SetWindowTextW(w, g_tipText.empty() ? L"BatteryHub" : g_tipText.c_str());
+    SetWindowTextW(w, g_tipText.empty() ? L"Wireless Monitor" : g_tipText.c_str());
 }
 
 void DestroyMirror(Mirror& m) {
@@ -2546,12 +2546,10 @@ LRESULT CALLBACK WidgetProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             if (dragged) Drop(msg == WM_LBUTTONUP);  // a drag is not a click
             if (msg == WM_LBUTTONUP && GetCapture() == h) ReleaseCapture();
             if (!dragged) {
-                // A device reports 1 + its index; an item with its own clickId (the microphone) reports that.
-                WPARAM id = 0;
-                if (msg == WM_LBUTTONUP) {
-                    int k = ItemAt(h, POINT{ (short)LOWORD(lp), (short)HIWORD(lp) });
-                    if (k >= 0 && k < (int)g_items.size()) id = g_items[k].clickId ? (WPARAM)g_items[k].clickId : (WPARAM)k + 1;
-                }
+                // Left-click anywhere on the strip opens the host dashboard. Right-click (wParam 0)
+                // opens the host menu. Device index is unused: Wireless Monitor always shows the
+                // Tauri window rather than a per-device Win32 view.
+                WPARAM id = (msg == WM_LBUTTONUP) ? 1 : 0;
                 PostMessageW(g_notify, g_clickMsg, id, 0);
             }
             return 0;

@@ -121,7 +121,7 @@ LRESULT CALLBACK HostProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             return 0;
         case WM_WIDGET_CLICK:
             if (wp == 0) ShowNativeMenu();
-            else Emit(WM_WIDGET_EVENT_OPEN, (int)wp - 1);
+            else Emit(WM_WIDGET_EVENT_OPEN, -1);
             return 0;
         case WM_WIDGET_HOVER:
             Emit(WM_WIDGET_EVENT_HOVER, -1);

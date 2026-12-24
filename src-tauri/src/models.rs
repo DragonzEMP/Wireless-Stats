@@ -150,6 +150,8 @@ pub struct AppSettings {
     pub use_demo_poller: bool,
     #[serde(default = "default_true")]
     pub show_taskbar_strip: bool,
+    #[serde(default = "default_theme")]
+    pub theme: String,
 }
 
 impl Default for AppSettings {
@@ -163,6 +165,7 @@ impl Default for AppSettings {
             accent: default_accent(),
             use_demo_poller: false,
             show_taskbar_strip: true,
+            theme: default_theme(),
         }
     }
 }
@@ -199,6 +202,9 @@ fn default_warn() -> i32 {
 }
 fn default_accent() -> String {
     "ice".into()
+}
+fn default_theme() -> String {
+    "obsidian".into()
 }
 fn default_icon() -> String {
     "default".into()

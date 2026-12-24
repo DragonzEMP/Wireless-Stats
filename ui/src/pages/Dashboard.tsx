@@ -69,7 +69,7 @@ function Summary({
   value: number;
   tone?: "low" | "charge";
 }) {
-  const color = tone === "low" ? "text-rose-300" : tone === "charge" ? "text-sky-300" : "text-white";
+  const color = tone === "low" ? "text-rose-300" : tone === "charge" ? "text-sky-300" : "text-main";
   return (
     <div className="card min-w-[108px] px-4 py-3">
       <div className="text-[11px] uppercase tracking-wide text-zinc-500">{label}</div>

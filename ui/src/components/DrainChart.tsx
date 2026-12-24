@@ -41,15 +41,15 @@ export function DrainChart({
               <stop offset="100%" stopColor={color} stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="rgb(255 255 255 / 0.06)" vertical={false} />
-          <XAxis dataKey="label" tick={{ fill: "#8b93a2", fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={24} />
-          <YAxis domain={[0, 100]} tick={{ fill: "#8b93a2", fontSize: 11 }} axisLine={false} tickLine={false} />
+          <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
+          <XAxis dataKey="label" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={24} />
+          <YAxis domain={[0, 100]} tick={{ fill: "var(--chart-tick)", fontSize: 11 }} axisLine={false} tickLine={false} />
           <Tooltip
             contentStyle={{
-              background: "#12151b",
-              border: "1px solid rgb(255 255 255 / 0.08)",
+              background: "var(--tooltip)",
+              border: "1px solid var(--line)",
               borderRadius: 12,
-              color: "#f4f4f5",
+              color: "var(--text)",
             }}
             formatter={(value) => [`${value ?? "—"}%`, "Battery"]}
           />

@@ -1,6 +1,6 @@
 [package]
 name = "wireless-monitor"
-version = "0.1.0"
+version = "0.2.0"
 description = "Wireless device battery dashboard"
 authors = ["Wireless Monitor"]
 edition = "2021"
@@ -23,6 +23,12 @@ tauri-plugin-autostart = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_UI_WindowsAndMessaging",
+] }
 
 [lib]
 name = "wireless_monitor_lib"

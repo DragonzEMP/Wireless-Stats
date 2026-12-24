@@ -53,8 +53,31 @@ impl Runtime {
 
 fn show_main(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("main") {
+        let _ = window.unminimize();
         let _ = window.show();
         let _ = window.set_focus();
+        #[cfg(windows)]
+        force_foreground(&window);
+    }
+    let _ = app.emit("open-dashboard", ());
+}
+
+#[cfg(windows)]
+fn force_foreground(window: &tauri::WebviewWindow) {
+    use windows_sys::Win32::Foundation::HWND;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        BringWindowToTop, SetForegroundWindow, ShowWindow, SW_RESTORE, SW_SHOW,
+    };
+
+    let Ok(hwnd) = window.hwnd() else {
+        return;
+    };
+    let handle = hwnd.0 as HWND;
+    unsafe {
+        ShowWindow(handle, SW_RESTORE);
+        ShowWindow(handle, SW_SHOW);
+        BringWindowToTop(handle);
+        SetForegroundWindow(handle);
     }
 }
 

@@ -1,4 +1,4 @@
-import { ACCENTS, type AccentId } from "../types/device";
+import { ACCENTS, THEMES, type AccentId, type ThemeId } from "../types/device";
 import { ACCENT_HEX, useAppStore } from "../store/app-store";
 
 const INTERVALS = [30, 60, 120, 300, 600];
@@ -99,6 +99,23 @@ export function SettingsPage() {
             ))}
           </div>
         ) : null}
+        <div>
+          <div className="mb-2 text-xs text-zinc-400">Dashboard theme</div>
+          <div className="theme-grid">
+            {THEMES.map((theme) => (
+              <button
+                key={theme.id}
+                type="button"
+                className={`theme-card ${settings.theme === theme.id ? "active" : ""}`}
+                onClick={() => updateSettings({ theme: theme.id as ThemeId })}
+              >
+                <span className="theme-swatch" style={{ background: theme.swatch }} />
+                <span className="text-sm font-medium">{theme.label}</span>
+                <span className="text-xs text-zinc-500">{theme.hint}</span>
+              </button>
+            ))}
+          </div>
+        </div>
         <div>
           <div className="mb-2 text-xs text-zinc-400">Theme accent</div>
           <div className="flex gap-2">

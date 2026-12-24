@@ -33,7 +33,7 @@ export function BatteryRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgb(255 255 255 / 0.08)"
+          stroke="var(--ring-track)"
           strokeWidth={stroke}
         />
         <motion.circle
@@ -52,7 +52,7 @@ export function BatteryRing({
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center">
-        <div className={`tabular text-lg font-semibold ${dim ? "text-zinc-400" : "text-white"}`}>
+        <div className={`tabular text-lg font-semibold ${dim ? "text-zinc-400" : "text-main"}`}>
           {known ? `${value}` : "—"}
           {known ? <span className="text-[11px] text-zinc-400">%</span> : null}
         </div>

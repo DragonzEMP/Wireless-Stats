@@ -4,7 +4,8 @@ import { DeviceDetail } from "../components/DeviceDetail";
 import { Dashboard } from "../pages/Dashboard";
 import { HistoryPage } from "../pages/History";
 import { SettingsPage } from "../pages/Settings";
-import { ACCENT_HEX, useAppStore } from "../store/app-store";
+import { ACCENT_HEX, THEME_WINDOW_BG, useAppStore } from "../store/app-store";
+import { isTauri } from "../lib/tauri";
 import { TitleBar } from "./TitleBar";
 
 const NAV = [
@@ -17,10 +18,19 @@ export function Shell() {
   const { page, setPage, settings, source } = useAppStore();
 
   useEffect(() => {
+    const theme = settings.theme || "obsidian";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme === "light" ? "light" : "dark";
     const accent = ACCENT_HEX[settings.accent];
     document.documentElement.style.setProperty("--accent", accent);
     document.documentElement.style.setProperty("--accent-soft", `${accent}29`);
-  }, [settings.accent]);
+    if (!isTauri()) return;
+    void import("@tauri-apps/api/window").then(({ getCurrentWindow }) => {
+      const win = getCurrentWindow();
+      void win.setTheme(theme === "light" ? "light" : "dark");
+      void win.setBackgroundColor(THEME_WINDOW_BG[theme] ?? THEME_WINDOW_BG.obsidian);
+    });
+  }, [settings.accent, settings.theme]);
 
   return (
     <div className="app-shell">

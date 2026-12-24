@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wireless Monitor — Windows battery dashboard</title>
+    <meta
+      name="description"
+      content="Lightweight Windows wireless peripheral battery monitor with a native taskbar strip and modern dashboard."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --obsidian: #07080a;
+        --panel: #0e1014;
+        --card: #14171d;
+        --line: rgb(255 255 255 / 0.08);
+        --mute: #9aa3b2;
+        --text: #f4f4f5;
+        --ice: #7dd3fc;
+        --ice-soft: rgb(125 211 252 / 0.16);
+        --emerald: #34d399;
+        --amber: #fbbf24;
+        --rose: #fb7185;
+        --charge: #38bdf8;
+        --shadow: 0 24px 80px rgb(0 0 0 / 0.38);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--obsidian);
+        color: var(--text);
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+
+      body {
+        background:
+          radial-gradient(1200px 500px at 10% -10%, rgb(125 211 252 / 0.08), transparent 50%),
+          radial-gradient(900px 400px at 100% 0%, rgb(52 211 153 / 0.05), transparent 46%),
+          var(--obsidian);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      a.btn {
+        font: inherit;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgb(255 255 255 / 0.06);
+        background: rgb(8 9 12 / 0.86);
+        backdrop-filter: blur(16px);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 64px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        background:
+          linear-gradient(180deg, rgb(125 211 252 / 0.28), rgb(125 211 252 / 0.06)),
+          #10141b;
+        display: grid;
+        place-items: center;
+      }
+
+      .brand-mark svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .nav-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: rgb(255 255 255 / 0.03);
+        color: #e4e4e7;
+        cursor: pointer;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      }
+
+      .btn:hover {
+        background: rgb(255 255 255 / 0.06);
+        border-color: rgb(255 255 255 / 0.14);
+      }
+
+      .btn-primary {
+        background: var(--ice-soft);
+        border-color: rgb(125 211 252 / 0.4);
+        color: #f8fafc;
+      }
+
+      .btn-primary:hover {
+        background: rgb(125 211 252 / 0.24);
+      }
+
+      .hero {
+        padding: 72px 0 36px;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--ice);
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(40px, 7vw, 72px);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+
+      .tagline {
+        max-width: 640px;
+        margin: 18px 0 0;
+        color: var(--mute);
+        font-size: 18px;
+        line-height: 1.55;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 36px;
+      }
+
+      .stat,
+      .card,
+      .highlight,
+      .preview-shell {
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.015));
+        border-radius: 22px;
+      }
+
+      .stat {
+        padding: 18px 18px 16px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 28px;
+        letter-spacing: -0.04em;
+      }
+
+      .stat span {
+        color: var(--mute);
+        font-size: 13px;
+      }
+
+      section {
+        padding: 28px 0 12px;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        letter-spacing: -0.04em;
+      }
+
+      .section-copy {
+        margin: 0 0 20px;
+        color: var(--mute);
+        max-width: 640px;
+        line-height: 1.55;
+      }
+
+      .preview-shell {
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: #0b0d11;
+      }
+
+      .preview-titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid rgb(255 255 255 / 0.06);
+        background: rgb(8 9 12 / 0.9);
+      }
+
+      .preview-titlebar span {
+        color: var(--mute);
+        font-size: 12px;
+      }
+
+      .taskbar-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 16px;
+        border-bottom: 1px solid rgb(255 255 255 / 0.06);
+        background: #090b0f;
+        color: #d4d4d8;
+        font-size: 12px;
+      }
+
+      .strip-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--emerald);
+        box-shadow: 0 0 10px rgb(52 211 153 / 0.7);
+      }
+
+      .dot.charge {
+        background: var(--charge);
+        box-shadow: 0 0 10px rgb(56 189 248 / 0.7);
+      }
+
+      .dot.low {
+        background: var(--rose);
+        box-shadow: 0 0 10px rgb(251 113 133 / 0.7);
+      }
+
+      .preview-body {
+        padding: 18px;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .pill {
+        border: 1px solid var(--line);
+        background: rgb(255 255 255 / 0.03);
+        color: #c4c9d4;
+        border-radius: 999px;
+        padding: 7px 12px;
+        cursor: pointer;
+      }
+
+      .pill.active {
+        border-color: rgb(125 211 252 / 0.55);
+        background: var(--ice-soft);
+        color: white;
+      }
+
+      .device-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .device {
+        position: relative;
+        overflow: hidden;
+        padding: 18px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.015));
+        min-height: 196px;
+      }
+
+      .device.glow-charge::before,
+      .device.glow-low::before {
+        content: "";
+        position: absolute;
+        inset: auto -20% -40% -20%;
+        height: 70%;
+        pointer-events: none;
+      }
+
+      .device.glow-charge::before {
+        background: radial-gradient(circle at 50% 100%, rgb(56 189 248 / 0.22), transparent 62%);
+      }
+
+      .device.glow-low::before {
+        background: radial-gradient(circle at 50% 100%, rgb(248 113 113 / 0.2), transparent 62%);
+      }
+
+      .device-top,
+      .device-main {
+        position: relative;
+        z-index: 1;
+      }
+
+      .device-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .device-id {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: rgb(255 255 255 / 0.04);
+        display: grid;
+        place-items: center;
+        color: #e4e4e7;
+      }
+
+      .icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .device h3 {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+        color: #a1a1aa;
+        font-size: 11px;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 8px;
+      }
+
+      .badge {
+        border-radius: 999px;
+        padding: 3px 8px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .badge.low {
+        background: rgb(251 113 133 / 0.12);
+        color: #fda4af;
+      }
+
+      .badge.charge {
+        background: rgb(56 189 248 / 0.12);
+        color: #7dd3fc;
+      }
+
+      .device-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .ring {
+        position: relative;
+        width: 92px;
+        height: 92px;
+        flex: 0 0 auto;
+      }
+
+      .ring svg {
+        width: 92px;
+        height: 92px;
+        transform: rotate(-90deg);
+      }
+
+      .ring circle {
+        fill: none;
+        stroke-width: 7;
+      }
+
+      .ring .track {
+        stroke: rgb(255 255 255 / 0.08);
+      }
+
+      .ring .value {
+        stroke-linecap: round;
+        transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .ring-label {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 1px;
+        font-size: 18px;
+        font-weight: 650;
+        line-height: 92px;
+      }
+
+      .ring-label small {
+        font-size: 11px;
+        color: #a1a1aa;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      .device-side {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+
+      .parts {
+        display: flex;
+        gap: 8px;
+        color: #a1a1aa;
+        font-size: 11px;
+      }
+
+      .bar {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.06);
+        overflow: hidden;
+      }
+
+      .bar > i {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: inherit;
+        transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .eta {
+        color: #a1a1aa;
+        font-size: 12px;
+        text-align: right;
+      }
+
+      .empty {
+        display: none;
+        padding: 28px 8px;
+        color: var(--mute);
+        text-align: center;
+      }
+
+      .highlights,
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .highlight {
+        padding: 20px;
+      }
+
+      .highlight h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+
+      .highlight p {
+        margin: 0;
+        color: var(--mute);
+        line-height: 1.55;
+        font-size: 14px;
+      }
+
+      .stack {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .badge-tech {
+        padding: 14px 10px;
+        text-align: center;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: rgb(255 255 255 / 0.03);
+        color: #e4e4e7;
+        font-size: 13px;
+      }
+
+      footer {
+        margin-top: 36px;
+        padding: 24px 0 40px;
+        border-top: 1px solid rgb(255 255 255 / 0.06);
+        color: var(--mute);
+        font-size: 13px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      footer a:hover {
+        color: white;
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          padding-top: 40px;
+        }
+
+        .stats,
+        .device-grid,
+        .highlights,
+        .stack {
+          grid-template-columns: 1fr;
+        }
+
+        .topbar-inner,
+        .nav-actions {
+          width: 100%;
+        }
+
+        .topbar-inner {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 12px 0;
+        }
+
+        .device-main {
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .wrap {
+          width: min(1120px, calc(100% - 24px));
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .nav-actions {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.8">
+              <rect x="3" y="7" width="16" height="10" rx="2"></rect>
+              <path d="M19 10h2v4h-2"></path>
+              <path d="M7 12h6"></path>
+            </svg>
+          </span>
+          Wireless Monitor
+        </a>
+        <nav class="nav-actions" aria-label="Primary">
+          <a class="btn" href="https://portfolio-mu-swart-alhbvk5tux.vercel.app">← Back to Portfolio</a>
+          <a class="btn btn-primary" href="https://github.com/DragonzEMP/Wireless-Stats">View on GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <p class="eyebrow">Windows desktop utility</p>
+        <h1>Wireless Monitor</h1>
+        <p class="tagline">
+          A lightweight Windows wireless peripheral battery monitor with a native taskbar strip and a modern dashboard.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/DragonzEMP/Wireless-Stats/releases/download/v0.2.0/Wireless.Monitor_0.2.0_x64-setup.exe">Download installer</a>
+          <a class="btn" href="#preview">See mock dashboard</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong class="tabular">2.31 MB</strong>
+            <span>NSIS installer</span>
+          </div>
+          <div class="stat">
+            <strong class="tabular">1.06 MB</strong>
+            <span>C++ sidecar</span>
+          </div>
+          <div class="stat">
+            <strong class="tabular">152</strong>
+            <span>device drivers</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="preview">
+        <h2>Dashboard preview</h2>
+        <p class="section-copy">
+          A miniature mock of the live dashboard. Filter the cards the same way the desktop app does.
+        </p>
+        <div class="preview-shell">
+          <div class="preview-titlebar">
+            <strong>Wireless Monitor</strong>
+            <span>Mock snapshot · local preview</span>
+          </div>
+          <div class="taskbar-strip tabular" id="taskbar-strip"></div>
+          <div class="preview-body">
+            <div class="filters" role="tablist" aria-label="Device filters">
+              <button class="pill active" type="button" data-filter="all">All</button>
+              <button class="pill" type="button" data-filter="connected">Connected</button>
+              <button class="pill" type="button" data-filter="charging">Charging</button>
+              <button class="pill" type="button" data-filter="low">Low</button>
+            </div>
+            <div class="device-grid" id="device-grid"></div>
+            <p class="empty" id="empty-state">No devices match this filter.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <h2>Key highlights</h2>
+        <p class="section-copy">Native Windows pieces stay small. The dashboard stays readable.</p>
+        <div class="highlights">
+          <article class="highlight">
+            <h3>Native taskbar widget</h3>
+            <p>
+              A Win32 layered strip is parented to <span class="tabular">Shell_TrayWnd</span>, with hover flyout, drag, and a right-click menu.
+            </p>
+          </article>
+          <article class="highlight">
+            <h3>C++17 polling engine</h3>
+            <p>
+              A standalone sidecar walks HID, Bluetooth, BLE, RFCOMM, and vendor protocols in the original claim order.
+            </p>
+          </article>
+          <article class="highlight">
+            <h3>History, ETA, charging motion</h3>
+            <p>
+              Local history, drain estimates, last-seen state, and charging animations stay on the device cards and detail view.
+            </p>
+          </article>
+          <article class="highlight">
+            <h3>GPL-3.0 open source</h3>
+            <p>
+              Licensed GPL-3.0-or-later. Device protocol work is credited to
+              <a href="https://github.com/krisgfx9/Wireless-Device-Battery-Monitor">krisgfx9/Wireless-Device-Battery-Monitor</a>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <h2>Tech stack</h2>
+        <p class="section-copy">Tauri hosts the UI. The poller stays native.</p>
+        <div class="stack">
+          <div class="badge-tech">Tauri 2</div>
+          <div class="badge-tech">React</div>
+          <div class="badge-tech">TypeScript</div>
+          <div class="badge-tech">Tailwind CSS</div>
+          <div class="badge-tech">C++17</div>
+          <div class="badge-tech">Win32 API</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>Wireless Monitor · GPL-3.0-or-later</span>
+        <span>
+          <a href="https://portfolio-mu-swart-alhbvk5tux.vercel.app">Portfolio</a>
+          ·
+          <a href="https://github.com/DragonzEMP/Wireless-Stats">GitHub</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      const devices = [
+        {
+          name: "Attack Shark X11",
+          brand: "Xenta",
+          kind: "mouse",
+          via: "2.4 GHz",
+          percent: 88,
+          charging: false,
+          connected: true,
+          eta: "About 46h left",
+        },
+        {
+          name: "ATK N9 Ultra",
+          brand: "ATK",
+          kind: "headset",
+          via: "2.4 GHz",
+          percent: 70,
+          charging: true,
+          connected: true,
+          eta: "About 38m to full",
+        },
+        {
+          name: "Galaxy Buds3 Pro",
+          brand: "Samsung",
+          kind: "headset",
+          via: "Bluetooth",
+          percent: 61,
+          charging: false,
+          connected: true,
+          eta: "L/R/Case reported",
+          batteries: [
+            { name: "L", percent: 64 },
+            { name: "R", percent: 61 },
+            { name: "Case", percent: 88 },
+          ],
+        },
+        {
+          name: "Keychron K2 HE",
+          brand: "Keychron",
+          kind: "keyboard",
+          via: "2.4 GHz",
+          percent: 14,
+          charging: false,
+          connected: true,
+          eta: "Low battery",
+        },
+        {
+          name: "Xbox Wireless Controller",
+          brand: "Microsoft",
+          kind: "gamepad",
+          via: "Bluetooth",
+          percent: 41,
+          charging: false,
+          connected: false,
+          eta: "Last seen 2h ago · 41%",
+        },
+      ];
+
+      const icons = {
+        mouse:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="8" height="18" rx="4"></rect><path d="M12 7v3"></path></svg>',
+        headset:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 13a8 8 0 0 1 16 0"></path><rect x="3" y="13" width="4" height="7" rx="1.5"></rect><rect x="17" y="13" width="4" height="7" rx="1.5"></rect></svg>',
+        keyboard:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="10" rx="2"></rect><path d="M7 11h.01M11 11h.01M15 11h.01M8 14h8"></path></svg>',
+        gamepad:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 9h10a4 4 0 0 1 3.7 5.5l-.6 1.4A2.5 2.5 0 0 1 17.8 18H6.2a2.5 2.5 0 0 1-2.3-1.6l-.6-1.4A4 4 0 0 1 7 9z"></path><path d="M8 13h3M9.5 11.5v3M16 12.5h.01M18 14.5h.01"></path></svg>',
+      };
+
+      const grid = document.getElementById("device-grid");
+      const empty = document.getElementById("empty-state");
+      const strip = document.getElementById("taskbar-strip");
+      const pills = Array.from(document.querySelectorAll(".pill"));
+      const warnLevel = 15;
+      let filter = "all";
+
+      function isLow(device) {
+        return device.connected && !device.charging && device.percent >= 0 && device.percent <= warnLevel;
+      }
+
+      function matches(device) {
+        if (filter === "connected") return device.connected;
+        if (filter === "charging") return device.connected && device.charging;
+        if (filter === "low") return isLow(device);
+        return true;
+      }
+
+      function ringColor(device) {
+        if (device.charging) return "#38bdf8";
+        if (isLow(device)) return "#fb7185";
+        return "#7dd3fc";
+      }
+
+      function renderStrip() {
+        strip.innerHTML = devices
+          .filter((device) => device.connected)
+          .map((device) => {
+            const tone = device.charging ? "charge" : isLow(device) ? "low" : "";
+            return `<span class="strip-item"><i class="dot ${tone}"></i>${device.name} ${device.percent}%</span>`;
+          })
+          .join("");
+      }
+
+      function cardHtml(device) {
+        const low = isLow(device);
+        const radius = 42.5;
+        const circ = 2 * Math.PI * radius;
+        const color = ringColor(device);
+        const parts = (device.batteries || [])
+          .map((part) => `<span class="tabular">${part.name} ${part.percent}%</span>`)
+          .join("");
+        const badge = device.charging
+          ? '<span class="badge charge">Charging</span>'
+          : low
+            ? '<span class="badge low">Low</span>'
+            : "";
+        return `
+          <article class="device ${device.charging ? "glow-charge" : ""} ${low ? "glow-low" : ""}" data-name="${device.name}">
+            <div class="device-top">
+              <div class="device-id">
+                <div class="icon">${icons[device.kind]}</div>
+                <div>
+                  <h3>${device.name}</h3>
+                  <div class="meta">
+                    <span class="chip">${device.via}</span>
+                    <span>${device.brand}</span>
+                  </div>
+                </div>
+              </div>
+              ${badge}
+            </div>
+            <div class="device-main">
+              <div class="ring">
+                <svg viewBox="0 0 92 92" aria-hidden="true">
+                  <circle class="track" cx="46" cy="46" r="${radius}"></circle>
+                  <circle class="value" cx="46" cy="46" r="${radius}" stroke="${color}"
+                    stroke-dasharray="${circ}" stroke-dashoffset="${circ}" data-percent="${device.percent}"></circle>
+                </svg>
+                <div class="ring-label tabular">${device.percent}<small>%</small></div>
+              </div>
+              <div class="device-side">
+                ${parts ? `<div class="parts">${parts}</div>` : ""}
+                <div class="bar"><i data-percent="${device.percent}" style="background:${color}"></i></div>
+                <div class="eta tabular">${device.connected ? device.eta : device.eta}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function animateMeters() {
+        requestAnimationFrame(() => {
+          document.querySelectorAll(".ring .value").forEach((circle) => {
+            const percent = Number(circle.getAttribute("data-percent"));
+            const circ = Number(circle.getAttribute("stroke-dasharray"));
+            circle.style.strokeDashoffset = String(circ - (circ * percent) / 100);
+          });
+          document.querySelectorAll(".bar > i").forEach((bar) => {
+            bar.style.width = bar.getAttribute("data-percent") + "%";
+          });
+        });
+      }
+
+      function render() {
+        const visible = devices.filter(matches);
+        grid.innerHTML = visible.map(cardHtml).join("");
+        empty.style.display = visible.length ? "none" : "block";
+        animateMeters();
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          filter = pill.getAttribute("data-filter");
+          pills.forEach((item) => item.classList.toggle("active", item === pill));
+          render();
+        });
+      });
+
+      renderStrip();
+      render();
+    </script>
+  </body>
+</html>

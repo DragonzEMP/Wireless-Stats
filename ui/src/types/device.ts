@@ -132,7 +132,36 @@ export interface AppSettings {
   accent: AccentId;
   useDemoPoller: boolean;
   showTaskbarStrip: boolean;
+  theme: ThemeId;
 }
 
 export const ACCENTS = ["ice", "mint", "amber", "violet"] as const;
 export type AccentId = (typeof ACCENTS)[number];
+
+export const THEMES = [
+  {
+    id: "obsidian",
+    label: "Obsidian",
+    hint: "Matte zinc dark with translucent borders",
+    swatch: "linear-gradient(135deg, #07080a, #14171d 55%, #7dd3fc)",
+  },
+  {
+    id: "midnight",
+    label: "Midnight Glass",
+    hint: "Deep navy frost with cyan accents",
+    swatch: "linear-gradient(135deg, #07111f, #0b1a2e 50%, #38bdf8)",
+  },
+  {
+    id: "nord",
+    label: "Nord Frost",
+    hint: "Arctic slate with ice-blue highlights",
+    swatch: "linear-gradient(135deg, #2e3440, #3b4252 50%, #88c0d0)",
+  },
+  {
+    id: "light",
+    label: "Clean Light",
+    hint: "High-contrast daytime light mode",
+    swatch: "linear-gradient(135deg, #f4f6f8, #ffffff 50%, #0284c7)",
+  },
+] as const;
+export type ThemeId = (typeof THEMES)[number]["id"];
